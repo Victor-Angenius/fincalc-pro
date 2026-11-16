@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinCalc Pro | Interactive Property & Wealth Simulator</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <div class="wrapper">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">F</div>
+        <div class="brand-text">
+          <h1>FinCalc Pro</h1>
+          <span>Edge Financial & Mortgage Simulator</span>
+        </div>
+      </div>
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        Cloudflare Edge & D1 Active
+      </div>
+    </header>
+
+    <main class="bento-grid">
+      <!-- Kartu Kiri: Parameter Interaktif -->
+      <section class="glass-card">
+        <div class="card-header">
+          <h2>Parameter Simulasi</h2>
+        </div>
+
+        <div class="input-block">
+          <div class="label-row">
+            <label>Label Rencana / Nama Klien</label>
+          </div>
+          <input type="text" id="namaKlien" placeholder="Misal: Rumah Impian Jakarta Selatan">
+        </div>
+
+        <div class="input-block">
+          <div class="label-row">
+            <label>Harga Properti (Rp)</label>
+          </div>
+          <input type="number" id="hargaProperti" value="650000000" min="50000000">
+        </div>
+
+        <div class="input-block">
+          <div class="label-row">
+            <label>Uang Muka (DP)</label>
+            <span class="value-badge" id="badgeDp">Rp 130.000.000</span>
+          </div>
+          <input type="number" id="uangMuka" value="130000000" min="0">
+          <input type="range" id="sliderDp" min="0" max="80" value="20">
+        </div>
+
+        <div class="input-block">
+          <div class="label-row">
+            <label>Suku Bunga Tahunan</label>
+            <span class="value-badge" id="badgeBunga">6.5% / thn</span>
+          </div>
+          <input type="number" id="sukuBunga" value="6.5" step="0.1" min="1" max="25">
+          <input type="range" id="sliderBunga" min="2" max="18" step="0.5" value="6.5">
+        </div>
+
+        <div class="input-block">
+          <div class="label-row">
+            <label>Tenor Pinjaman</label>
+            <span class="value-badge" id="badgeTenor">15 Tahun</span>
+          </div>
+          <input type="number" id="tenorTahun" value="15" min="1" max="30">
+          <input type="range" id="sliderTenor" min="1" max="30" value="15">
+        </div>
+
+        <button class="btn-submit" id="btnSimpan">Simpan Simulasi ke Cloud D1</button>
+        <p id="statusMsg" style="font-size: 0.85rem; margin-top: 12px; text-align: center;"></p>
+      </section>
+
+      <!-- Kartu Kanan: Visualisasi Data & Donut Chart -->
+      <section class="glass-card">
+        <div class="card-header">
+          <h2>Analisis Cicilan & Bunga</h2>
+        </div>
+
+        <div class="hero-metric">
+          <span>Estimasi Cicilan per Bulan</span>
+          <h3 id="displayCicilan">Rp 0</h3>
+        </div>
+
+        <div class="chart-container">
+          <div id="donutChartBox"></div>
+
+          <div class="legend-grid">
+            <div class="legend-item">
+              <div class="legend-title">
+                <span class="dot" style="background: #38bdf8;"></span>
+                Pokok Pinjaman
+              </div>
+              <div class="legend-val" id="displayPokok">Rp 0</div>
+            </div>
+
+            <div class="legend-item">
+              <div class="legend-title">
+                <span class="dot" style="background: #f38020;"></span>
+                Total Bunga
+              </div>
+              <div class="legend-val" id="displayBunga">Rp 0</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Kartu Bawah: Riwayat Tersimpan di D1 SQL -->
+    <section class="glass-card history-card">
+      <div class="card-header">
+        <h2>Portofolio Simulasi Tersimpan (Cloudflare D1 SQL)</h2>
+      </div>
+      <div class="history-grid" id="historyGrid">
+        <p style="color: var(--text-muted); font-size: 0.85rem;">Memuat data dari server...</p>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
