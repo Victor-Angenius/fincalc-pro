@@ -1,156 +1,214 @@
-import { renderDonutChart } from './chart.js';
+import { renderBar } from './chart.js';
 
-const formatIDR = (num) => "Rp " + Math.round(num).toLocaleString("id-ID");
+const $ = (id) => document.getElementById(id);
 
-// DKV Color palette for dynamic theming
-const colors = {
-  purple: '#a855f7',
-  pink: '#f472b6',
-  teal: '#2dd4bf',
-  gold: '#f59e0b'
+const fmtAngka = (n) => Math.round(n).toLocaleString('id-ID');
+const formatIDR = (n) => 'Rp ' + fmtAngka(n);
+const fmtDesimal = (n) => String(n).replace('.', ',');
+const ambilAngka = (s) => Number(String(s).replace(/\D/g, '')) || 0;
+const ambilDesimal = (s) => parseFloat(String(s).replace(',', '.')) || 0;
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const elNama = $('namaKlien');
+const elHarga = $('hargaProperti');
+const elDp = $('uangMuka');
+const elBunga = $('sukuBunga');
+const elTenor = $('tenorTahun');
+const sliderDp = $('sliderDp');
+const sliderBunga = $('sliderBunga');
+const sliderTenor = $('sliderTenor');
+const btn = $('btnSimpan');
+const statusMsg = $('statusMsg');
+
+let menyimpan = false;
+
+const kolomError = {
+  harga: ['errHarga', 'boxHarga', elHarga],
+  dp: ['errDp', 'boxDp', elDp],
+  bunga: ['errBunga', 'boxBunga', elBunga],
+  tenor: ['errTenor', 'boxTenor', elTenor]
 };
 
-// Sinkronisasi Slider dengan Input Angka secara Real-Time
-const elHarga = document.getElementById("hargaProperti");
-const elDp = document.getElementById("uangMuka");
-const elBunga = document.getElementById("sukuBunga");
-const elTenor = document.getElementById("tenorTahun");
-
-// Status items
-const badgeDp = document.getElementById("badgeDp");
-const badgeBunga = document.getElementById("badgeBunga");
-const badgeTenor = document.getElementById("badgeTenor");
-
-// Preview elements
-const displayCicilan = document.getElementById("displayCicilan");
-const displayPokok = document.getElementById("displayPokok");
-const displayBunga = document.getElementById("displayBunga");
-
-// Font weight for DKV feel
-document.documentElement.style.setProperty('--brand-purple', colors.purple);
-document.documentElement.style.setProperty('--brand-pink', colors.pink);
-
-function updatePreviewLokal() {
-  const harga = parseFloat(elHarga.value) || 0;
-  const dp = parseFloat(elDp.value) || 0;
-  const bunga = parseFloat(elBunga.value) || 0;
-  const tenor = parseInt(elTenor.value) || 1;
-
-  // Update badges with DKV-style colors
-  badgeDp.innerText = formatIDR(dp);
-  badgeDp.style.color = colors.purple;
-  badgeBunga.innerText = bunga + "% / thn";
-  badgeBunga.style.color = colors.purple;
-  badgeTenor.innerText = tenor + " Tahun";
-  badgeTenor.style.color = colors.purple;
-
-  if (harga > dp && bunga > 0) {
-    const pokok = harga - dp;
-    const r = (bunga / 100) / 12;
-    const n = tenor * 12;
-    const faktor = Math.pow(1 + r, n);
-    const cicilan = (pokok * r * faktor) / (faktor - 1);
-    const totalBayar = cicilan * n;
-    const totalBunga = totalBayar - pokok;
-
-    // Update metric displays with gradient-inspired styling
-    displayCicilan.innerText = formatIDR(cicilan);
-    displayCicilan.style.color = colors.purple;
-
-    displayPokok.innerText = formatIDR(pokok);
-    displayPokok.style.color = colors.teal;
-
-    displayBunga.innerText = formatIDR(totalBunga);
-    displayBunga.style.color = colors.pink;
-
-    renderDonutChart(pokok, totalBunga);
+// Format ribuan saat mengetik, posisi kursor tetap
+function formatRupiahInput(el) {
+  const pos = el.selectionStart ?? el.value.length;
+  const digitSebelum = el.value.slice(0, pos).replace(/\D/g, '').length;
+  const angka = ambilAngka(el.value.slice(0, 13 + 5));
+  el.value = angka ? fmtAngka(angka) : '';
+  let i = 0, hitung = 0;
+  while (i < el.value.length && hitung < digitSebelum) {
+    if (/\d/.test(el.value[i])) hitung++;
+    i++;
   }
+  el.setSelectionRange(i, i);
 }
 
-// Pasang event listener untuk interaksi mulus DKV
-[elHarga, elDp, elBunga, elTenor].forEach(el => {
-  el.addEventListener("input", updatePreviewLokal);
-});
-
-// Sinkronisasi slider DP dengan input DP - dengan animasi lancar
-document.getElementById("sliderDp").addEventListener("input", (e) => {
-  const harga = parseFloat(elHarga.value) || 500000000;
-  elDp.value = Math.round((e.target.value / 100) * harga);
-  updatePreviewLokal();
-});
-
-// Sinkronisasi slider bunga
-document.getElementById("sliderBunga").addEventListener("input", (e) => {
-  elBunga.value = e.target.value;
-  updatePreviewLokal();
-});
-
-// Sinkronisasi slider tenor
-document.getElementById("sliderTenor").addEventListener("input", (e) => {
-  elTenor.value = e.target.value;
-  updatePreviewLokal();
-});
-
-// Muat Riwayat dari Database Cloudflare D1
-async function muatRiwayatD1() {
-  try {
-    const res = await fetch("/hitung");
-    const data = await res.json();
-    const grid = document.getElementById("historyGrid");
-
-    if (!data || data.length === 0) {
-      grid.innerHTML = "<p style='color: var(--text-secondary); font-size: 0.85rem; text-align: center; padding: 32px;'>Siapkan impian rumah Anda</p>";
-      return;
-    }
-
-    grid.innerHTML = data.map(item => `
-      <div class="history-tile">
-        <h4>${item.nama_klien}</h4>
-        <p>Pokok: ${formatIDR(item.pokok_pinjaman)} • Tenor ${item.tenor_tahun} Thn</p>
-        <span class="tag-cicilan">${formatIDR(item.cicilan_bulanan)} / bln</span>
-      </div>
-    `).join("");
-  } catch (err) {
-    console.error(err);
-  }
-}
-
-// Kirim & Simpan ke Server Cloudflare
-document.getElementById("btnSimpan").addEventListener("click", async () => {
-  const btn = document.getElementById("btnSimpan");
-  const statusMsg = document.getElementById("statusMsg");
-
-  btn.innerText = "Memproses di Edge Server...";
-  statusMsg.innerText = "";
-
-  const payload = {
-    namaKlien: document.getElementById("namaKlien").value.trim() || "Rencana Properti",
-    hargaProperti: parseFloat(elHarga.value),
-    uangMuka: parseFloat(elDp.value),
-    sukuBunga: parseFloat(elBunga.value),
-    tenorTahun: parseInt(elTenor.value)
+function baca() {
+  return {
+    harga: ambilAngka(elHarga.value),
+    dp: ambilAngka(elDp.value),
+    bunga: ambilDesimal(elBunga.value),
+    tenor: parseInt(elTenor.value, 10) || 0
   };
+}
 
-  const res = await fetch("/hitung", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload)
-  });
+function cek(s) {
+  const e = {};
+  if (s.harga <= 0) e.harga = 'Isi harga jual lebih dari Rp 0.';
+  if (s.harga > 0 && s.dp >= s.harga) e.dp = 'DP harus lebih kecil dari harga jual.';
+  if (s.bunga <= 0) e.bunga = 'Isi bunga lebih dari 0%.';
+  if (s.tenor < 1) e.tenor = 'Isi tenor minimal 1 tahun.';
+  return e;
+}
 
-  const data = await res.json();
-  btn.innerText = "Simpan Simulasi";
+function hitung({ harga, dp, bunga, tenor }) {
+  const pokok = harga - dp;
+  const r = bunga / 100 / 12;
+  const n = tenor * 12;
+  const faktor = Math.pow(1 + r, n);
+  const cicilan = (pokok * r * faktor) / (faktor - 1);
+  const total = cicilan * n;
+  return { pokok, cicilan, total, totalBunga: total - pokok };
+}
 
-  if (!res.ok) {
-    statusMsg.style.color = "#f472b6";
-    statusMsg.innerText = "Error: " + data.error;
+function tampilkanError(err) {
+  for (const [kunci, [idErr, idBox, input]] of Object.entries(kolomError)) {
+    $(idErr).textContent = err[kunci] || '';
+    $(idBox).classList.toggle('salah', Boolean(err[kunci]));
+    input.setAttribute('aria-invalid', err[kunci] ? 'true' : 'false');
+  }
+}
+
+function render() {
+  const s = baca();
+  const err = cek(s);
+  const valid = Object.keys(err).length === 0;
+  tampilkanError(err);
+
+  const persenDp = s.harga > 0 ? Math.min(100, (s.dp / s.harga) * 100) : 0;
+  $('badgeDp').textContent = fmtDesimal(Math.round(persenDp * 10) / 10) + '% dari harga';
+
+  // Slider ikut input angka, kecuali sedang digeser
+  if (document.activeElement !== sliderDp) sliderDp.value = Math.round(persenDp);
+  if (document.activeElement !== sliderBunga) sliderBunga.value = s.bunga;
+  if (document.activeElement !== sliderTenor) sliderTenor.value = s.tenor;
+
+  btn.disabled = !valid || menyimpan;
+
+  if (!valid) {
+    $('displayCicilan').textContent = '0';
+    $('displayDurasi').textContent = 'Lengkapi data simulasi dulu.';
+    $('displayPokok').textContent = $('displayBunga').textContent = $('displayTotal').textContent = 'Rp 0';
+    renderBar(0, 0);
     return;
   }
 
-  statusMsg.style.color = "#10b981";
-  statusMsg.innerText = "Simulasi berhasil diverifikasi server dan disimpan ke database D1!";
-  muatRiwayatD1();
+  const h = hitung(s);
+  $('displayCicilan').textContent = fmtAngka(h.cicilan);
+  $('displayDurasi').textContent =
+    `selama ${s.tenor} tahun, bunga ${fmtDesimal(s.bunga)}% per tahun`;
+  $('displayPokok').textContent = formatIDR(h.pokok);
+  $('displayBunga').textContent = formatIDR(h.totalBunga);
+  $('displayTotal').textContent = formatIDR(h.total + s.dp);
+  renderBar(h.pokok, h.totalBunga);
+}
+
+// Input angka
+elHarga.addEventListener('input', () => { formatRupiahInput(elHarga); render(); });
+elDp.addEventListener('input', () => { formatRupiahInput(elDp); render(); });
+elBunga.addEventListener('input', () => {
+  elBunga.value = elBunga.value.replace(/[^\d.,]/g, '').slice(0, 5);
+  render();
+});
+elTenor.addEventListener('input', () => {
+  elTenor.value = elTenor.value.replace(/\D/g, '').slice(0, 2);
+  render();
 });
 
-// Jalankan saat halaman dibuka
-updatePreviewLokal();
-muatRiwayatD1();
+// Slider
+sliderDp.addEventListener('input', () => {
+  const harga = ambilAngka(elHarga.value);
+  const dp = Math.round((sliderDp.value / 100) * harga);
+  elDp.value = dp ? fmtAngka(dp) : '0';
+  render();
+});
+sliderBunga.addEventListener('input', () => {
+  elBunga.value = fmtDesimal(sliderBunga.value);
+  render();
+});
+sliderTenor.addEventListener('input', () => {
+  elTenor.value = sliderTenor.value;
+  render();
+});
+
+// Riwayat dari Cloudflare D1
+async function muatRiwayat() {
+  const body = $('riwayatBody');
+  const kosong = (teks) => { body.innerHTML = `<tr><td colspan="4" class="kosong">${teks}</td></tr>`; };
+  try {
+    const res = await fetch('/hitung');
+    if (!res.ok) throw new Error('gagal');
+    const data = await res.json();
+    if (!data.length) {
+      kosong('Belum ada simulasi tersimpan. Isi data di atas, lalu klik Simpan simulasi.');
+      return;
+    }
+    body.innerHTML = data.map((item) => `
+      <tr>
+        <th scope="row">${esc(item.nama_klien)}</th>
+        <td class="num">${formatIDR(item.pokok_pinjaman)}</td>
+        <td class="num">${esc(item.tenor_tahun)} tahun</td>
+        <td class="num cicilan-sel">${formatIDR(item.cicilan_bulanan)}</td>
+      </tr>`).join('');
+  } catch {
+    kosong('Riwayat belum bisa dimuat. Coba muat ulang halaman.');
+  }
+}
+
+function setStatus(teks, kelas) {
+  statusMsg.textContent = teks;
+  statusMsg.className = 'status' + (kelas ? ' ' + kelas : '');
+}
+
+// Simpan ke server
+$('formKpr').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const s = baca();
+  if (Object.keys(cek(s)).length) return;
+
+  menyimpan = true;
+  btn.disabled = true;
+  btn.textContent = 'Menyimpan…';
+  setStatus('');
+
+  try {
+    const res = await fetch('/hitung', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        namaKlien: elNama.value.trim() || 'Rencana Properti',
+        hargaProperti: s.harga,
+        uangMuka: s.dp,
+        sukuBunga: s.bunga,
+        tenorTahun: s.tenor
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Server menolak data.');
+    setStatus('Simulasi tersimpan.', 'ok');
+    muatRiwayat();
+  } catch (err) {
+    setStatus(
+      err instanceof TypeError ? 'Tidak bisa terhubung ke server.' : 'Gagal menyimpan: ' + err.message,
+      'gagal'
+    );
+  } finally {
+    menyimpan = false;
+    btn.textContent = 'Simpan simulasi';
+    render();
+  }
+});
+
+render();
+muatRiwayat();

@@ -4,116 +4,128 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kalkulator Properti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
   <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layout.css">
 </head>
-
 <body>
-
   <div class="wrapper">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-icon">K</div>
-        <div class="brand-text">
-          <h1>Kalkulator Properti</h1>
-          <span>Perhitungan Cepat</span>
-        </div>
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" fill="#2339F0"/>
+          <path d="M5 21 20 7l15 14z" fill="#FFD21F"/>
+          <rect x="11" y="23" width="18" height="10" fill="#FFFFFF"/>
+        </svg>
+        <h1>Kalkulator Properti</h1>
       </div>
+      <p class="tagline">Simulasi cicilan KPR</p>
     </header>
 
-    <main class="bento-grid">
+    <main class="workspace">
+      <section class="panel-form" aria-labelledby="h-data">
+        <h2 id="h-data">Data simulasi</h2>
 
-      <section class="glass-card">
-        <div class="card-header">
-          <h2>Parameter</h2>
-        </div>
-
-        <div class="input-block">
-          <div class="label-row">
-            <label>Nama Klien</label>
+        <form id="formKpr" novalidate>
+          <div class="field">
+            <label for="namaKlien">Nama klien</label>
+            <div class="box">
+              <input type="text" id="namaKlien" placeholder="Contoh: Bu Rina" maxlength="60" autocomplete="off">
+            </div>
           </div>
-          <input type="text" id="namaKlien" placeholder="Nama pelanggan">
-        </div>
 
-        <div class="input-block">
-          <div class="label-row">
-            <label>Harga Jual</label>
+          <div class="field">
+            <label for="hargaProperti">Harga jual</label>
+            <div class="box" id="boxHarga">
+              <span class="unit awal">Rp</span>
+              <input type="text" id="hargaProperti" inputmode="numeric" value="650.000.000" autocomplete="off">
+            </div>
+            <p class="err" id="errHarga"></p>
           </div>
-          <input type="number" id="hargaProperti" value="650000000">
-        </div>
 
-        <div class="input-block">
-          <div class="label-row">
-            <label>DP</label>
-            <span class="value-badge" id="badgeDp">Rp 130000000</span>
+          <div class="field">
+            <div class="label-row">
+              <label for="uangMuka">Uang muka (DP)</label>
+              <span class="hint" id="badgeDp">20% dari harga</span>
+            </div>
+            <div class="box" id="boxDp">
+              <span class="unit awal">Rp</span>
+              <input type="text" id="uangMuka" inputmode="numeric" value="130.000.000" autocomplete="off">
+            </div>
+            <input type="range" id="sliderDp" min="0" max="80" step="1" value="20" aria-label="DP dalam persen dari harga">
+            <p class="err" id="errDp"></p>
           </div>
-          <input type="number" id="uangMuka" value="130000000">
-          <input type="range" id="sliderDp" min="0" max="80" value="20">
-        </div>
 
-        <div class="input-block">
-          <div class="label-row">
-            <label>Bunga</label>
-            <span class="value-badge" id="badgeBunga">6.5% / thn</span>
+          <div class="field">
+            <label for="sukuBunga">Bunga</label>
+            <div class="box" id="boxBunga">
+              <input type="text" id="sukuBunga" inputmode="decimal" value="6,5" autocomplete="off">
+              <span class="unit akhir">% per tahun</span>
+            </div>
+            <input type="range" id="sliderBunga" min="2" max="18" step="0.5" value="6.5" aria-label="Bunga per tahun">
+            <p class="err" id="errBunga"></p>
           </div>
-          <input type="number" id="sukuBunga" value="6.5" step="0.1">
-          <input type="range" id="sliderBunga" min="2" max="18" step="0.5" value="6.5">
-        </div>
 
-        <div class="input-block">
-          <div class="label-row">
-            <label>Tenor</label>
-            <span class="value-badge" id="badgeTenor">15 Tahun</span>
+          <div class="field">
+            <label for="tenorTahun">Tenor</label>
+            <div class="box" id="boxTenor">
+              <input type="text" id="tenorTahun" inputmode="numeric" value="15" autocomplete="off">
+              <span class="unit akhir">tahun</span>
+            </div>
+            <input type="range" id="sliderTenor" min="1" max="30" step="1" value="15" aria-label="Tenor dalam tahun">
+            <p class="err" id="errTenor"></p>
           </div>
-          <input type="number" id="tenorTahun" value="15">
-          <input type="range" id="sliderTenor" min="1" max="30" value="15">
-        </div>
 
-        <button class="btn-submit" id="btnSimpan">Hitung</button>
-        <p id="statusMsg" style="font-size: 0.85rem; margin-top: 12px; text-align: center;"></p>
+          <button type="submit" class="btn-submit" id="btnSimpan">Simpan simulasi</button>
+          <p class="status" id="statusMsg" role="status"></p>
+        </form>
       </section>
 
-      <section class="glass-card">
-        <div class="card-header">
-          <h2>Hasil</h2>
+      <section class="panel-hasil" aria-labelledby="h-hasil" aria-live="polite">
+        <h2 id="h-hasil">Cicilan per bulan</h2>
+        <p class="cicilan"><span class="rp">Rp</span><span id="displayCicilan">0</span></p>
+        <p class="durasi" id="displayDurasi">Lengkapi data simulasi dulu.</p>
+
+        <div class="split" aria-hidden="true">
+          <div class="seg seg-pokok" id="segPokok"></div>
+          <div class="seg seg-bunga" id="segBunga"></div>
         </div>
 
-        <div class="hero-metric">
-          <span>Cicilan Bulanan</span>
-          <h3 id="displayCicilan">Rp 0</h3>
-        </div>
-
-        <div class="chart-container">
-          <div id="donutChartBox"></div>
-
-          <div class="legend-grid">
-            <div class="legend-item">
-              <div class="legend-title">
-                <span class="dot"></pinjam>
-                Pokok
-              </div>
-              <div class="legend-val" id="displayPokok">Rp 0</div>
-            </div>
-
-            <div class="legend-item">
-              <div class="legend-title">
-                <span class="dot"></span>
-                Bunga
-              </div>
-              <div class="legend-val" id="displayBunga">Rp 0</div>
-            </div>
+        <dl class="rincian">
+          <div class="baris">
+            <dt><span class="swatch swatch-pokok"></span>Pokok pinjaman</dt>
+            <dd id="displayPokok">Rp 0</dd>
           </div>
-        </div>
+          <div class="baris">
+            <dt><span class="swatch swatch-bunga"></span>Total bunga</dt>
+            <dd id="displayBunga">Rp 0</dd>
+          </div>
+          <div class="baris">
+            <dt>Total dibayar</dt>
+            <dd id="displayTotal">Rp 0</dd>
+          </div>
+        </dl>
       </section>
     </main>
 
-    <section class="glass-card history-card">
-      <div class="card-header">
-        <h2>Riwayat</h2>
-      </div>
-      <div class="history-grid" id="historyGrid">
-        <p style="color: #6c757d; font-size: 0.85rem; text-align: center; padding: 32px;">
-          Data akan muncul di sini
-        </p>
+    <section class="riwayat" aria-labelledby="h-riwayat">
+      <h2 id="h-riwayat">Riwayat simulasi</h2>
+      <div class="tabel-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Nama klien</th>
+              <th scope="col" class="num">Pokok pinjaman</th>
+              <th scope="col" class="num">Tenor</th>
+              <th scope="col" class="num">Cicilan per bulan</th>
+            </tr>
+          </thead>
+          <tbody id="riwayatBody">
+            <tr><td colspan="4" class="kosong">Memuat riwayat…</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
   </div>
