@@ -11,101 +11,107 @@
   <link rel="stylesheet" href="css/layout.css">
 </head>
 <body>
-  <div class="wrapper">
-    <header class="topbar">
-      <div class="brand">
-        <h1>Kalkulator Properti</h1>
-      </div>
-      <p class="tagline">Simulasi cicilan KPR</p>
-    </header>
-
-    <main class="workspace">
-      <section class="panel-form" aria-labelledby="h-data">
-        <h2 id="h-data">Data simulasi</h2>
-
-        <form id="formKpr" novalidate>
-          <div class="field">
-            <label for="namaKlien">Nama klien</label>
-            <div class="box">
-              <input type="text" id="namaKlien" placeholder="Contoh: Bu Rina" maxlength="60" autocomplete="off">
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="hargaProperti">Harga jual</label>
-            <div class="box" id="boxHarga">
-              <span class="unit awal">Rp</span>
-              <input type="text" id="hargaProperti" inputmode="numeric" value="650.000.000" autocomplete="off">
-            </div>
-            <p class="err" id="errHarga"></p>
-          </div>
-
-          <div class="field">
-            <div class="label-row">
-              <label for="uangMuka">Uang muka (DP)</label>
-              <span class="hint" id="badgeDp">20% dari harga</span>
-            </div>
-            <div class="box" id="boxDp">
-              <span class="unit awal">Rp</span>
-              <input type="text" id="uangMuka" inputmode="numeric" value="130.000.000" autocomplete="off">
-            </div>
-            <input type="range" id="sliderDp" min="0" max="80" step="1" value="20" aria-label="DP dalam persen dari harga">
-            <p class="err" id="errDp"></p>
-          </div>
-
-          <div class="field">
-            <label for="sukuBunga">Bunga</label>
-            <div class="box" id="boxBunga">
-              <input type="text" id="sukuBunga" inputmode="decimal" value="6,5" autocomplete="off">
-              <span class="unit akhir">% per tahun</span>
-            </div>
-            <input type="range" id="sliderBunga" min="2" max="18" step="0.5" value="6.5" aria-label="Bunga per tahun">
-            <p class="err" id="errBunga"></p>
-          </div>
-
-          <div class="field">
-            <label for="tenorTahun">Tenor</label>
-            <div class="box" id="boxTenor">
-              <input type="text" id="tenorTahun" inputmode="numeric" value="15" autocomplete="off">
-              <span class="unit akhir">tahun</span>
-            </div>
-            <input type="range" id="sliderTenor" min="1" max="30" step="1" value="15" aria-label="Tenor dalam tahun">
-            <p class="err" id="errTenor"></p>
-          </div>
-
-          <button type="submit" class="btn-submit" id="btnSimpan">Simpan simulasi</button>
-          <p class="status" id="statusMsg" role="status"></p>
-        </form>
-      </section>
-
-      <section class="panel-hasil" aria-labelledby="h-hasil" aria-live="polite">
-        <h2 id="h-hasil">Cicilan per bulan</h2>
-        <p class="cicilan"><span class="rp">Rp</span><span id="displayCicilan">0</span></p>
-        <p class="durasi" id="displayDurasi">Lengkapi data simulasi dulu.</p>
-
-        <div class="split" aria-hidden="true">
-          <div class="seg seg-pokok" id="segPokok"></div>
-          <div class="seg seg-bunga" id="segBunga"></div>
+  <!-- Area atas: gambar latar ada di css/layout.css (.hero-bg), file-nya di img/ -->
+  <div class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="wrapper">
+      <header class="topbar">
+        <div class="brand">
+          <h1>Kalkulator Properti</h1>
         </div>
+        <p class="tagline">Simulasi cicilan KPR</p>
+      </header>
 
-        <dl class="rincian">
-          <div class="baris">
-            <dt><span class="swatch swatch-pokok"></span>Pokok pinjaman</dt>
-            <dd id="displayPokok">Rp 0</dd>
-          </div>
-          <div class="baris">
-            <dt><span class="swatch swatch-bunga"></span>Total bunga</dt>
-            <dd id="displayBunga">Rp 0</dd>
-          </div>
-          <div class="baris">
-            <dt>Total dibayar</dt>
-            <dd id="displayTotal">Rp 0</dd>
-          </div>
-        </dl>
-      </section>
-    </main>
+      <main class="workspace">
+        <section class="panel-form" aria-labelledby="h-data">
+          <h2 id="h-data">Data simulasi</h2>
 
-    <section class="riwayat" aria-labelledby="h-riwayat">
+          <form id="formKpr" novalidate>
+            <div class="field">
+              <label for="namaKlien">Nama klien</label>
+              <div class="box">
+                <input type="text" id="namaKlien" placeholder="Contoh: Bu Rina" maxlength="60" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="hargaProperti">Harga jual</label>
+              <div class="box" id="boxHarga">
+                <span class="unit awal">Rp</span>
+                <input type="text" id="hargaProperti" inputmode="numeric" value="650.000.000" autocomplete="off">
+              </div>
+              <p class="err" id="errHarga"></p>
+            </div>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="uangMuka">Uang muka (DP)</label>
+                <span class="hint" id="badgeDp">20% dari harga</span>
+              </div>
+              <div class="box" id="boxDp">
+                <span class="unit awal">Rp</span>
+                <input type="text" id="uangMuka" inputmode="numeric" value="130.000.000" autocomplete="off">
+              </div>
+              <input type="range" id="sliderDp" min="0" max="80" step="1" value="20" aria-label="DP dalam persen dari harga">
+              <p class="err" id="errDp"></p>
+            </div>
+
+            <div class="field">
+              <label for="sukuBunga">Bunga</label>
+              <div class="box" id="boxBunga">
+                <input type="text" id="sukuBunga" inputmode="decimal" value="6,5" autocomplete="off">
+                <span class="unit akhir">% per tahun</span>
+              </div>
+              <input type="range" id="sliderBunga" min="2" max="18" step="0.5" value="6.5" aria-label="Bunga per tahun">
+              <p class="err" id="errBunga"></p>
+            </div>
+
+            <div class="field">
+              <label for="tenorTahun">Tenor</label>
+              <div class="box" id="boxTenor">
+                <input type="text" id="tenorTahun" inputmode="numeric" value="15" autocomplete="off">
+                <span class="unit akhir">tahun</span>
+              </div>
+              <input type="range" id="sliderTenor" min="1" max="30" step="1" value="15" aria-label="Tenor dalam tahun">
+              <p class="err" id="errTenor"></p>
+            </div>
+
+            <button type="submit" class="btn-submit" id="btnSimpan">Simpan simulasi</button>
+            <p class="status" id="statusMsg" role="status"></p>
+          </form>
+        </section>
+
+        <section class="panel-hasil" aria-labelledby="h-hasil" aria-live="polite">
+          <h2 id="h-hasil">Cicilan per bulan</h2>
+          <p class="cicilan"><span class="rp">Rp</span><span id="displayCicilan">0</span></p>
+          <p class="durasi" id="displayDurasi">Lengkapi data simulasi dulu.</p>
+
+          <div class="split" aria-hidden="true">
+            <div class="seg seg-pokok" id="segPokok"></div>
+            <div class="seg seg-bunga" id="segBunga"></div>
+          </div>
+
+          <dl class="rincian">
+            <div class="baris">
+              <dt><span class="swatch swatch-pokok"></span>Pokok pinjaman</dt>
+              <dd id="displayPokok">Rp 0</dd>
+            </div>
+            <div class="baris">
+              <dt><span class="swatch swatch-bunga"></span>Total bunga</dt>
+              <dd id="displayBunga">Rp 0</dd>
+            </div>
+            <div class="baris">
+              <dt>Total dibayar</dt>
+              <dd id="displayTotal">Rp 0</dd>
+            </div>
+          </dl>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <section class="riwayat" aria-labelledby="h-riwayat">
+    <div class="wrapper">
       <h2 id="h-riwayat">Riwayat simulasi</h2>
       <div class="tabel-scroll">
         <table>
@@ -122,8 +128,13 @@
           </tbody>
         </table>
       </div>
-    </section>
-  </div>
+      <nav class="paging" id="paging" aria-label="Halaman riwayat" hidden>
+        <button type="button" id="btnPrev">Sebelumnya</button>
+        <span id="infoHalaman">Halaman 1 dari 1</span>
+        <button type="button" id="btnNext">Berikutnya</button>
+      </nav>
+    </div>
+  </section>
 
   <script type="module" src="js/app.js"></script>
 </body>

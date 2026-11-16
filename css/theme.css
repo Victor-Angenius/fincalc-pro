@@ -1,5 +1,5 @@
 /* Warna & tipografi. Bidang warna datar: kobalt + kuning kunyit.
-   Tanpa gradasi, blur, atau bayangan. */
+   Tanpa gradasi atau bayangan. Blur hanya untuk gambar latar di area atas. */
 :root {
   --kertas: #F2F3F5;
   --putih: #FFFFFF;
@@ -8,6 +8,9 @@
   --kuning: #FFD21F;
   --merah: #C8261A;
   --garis: 2px solid var(--tinta);
+  /* Gambar latar area atas: atur di sini */
+  --bg-blur: 6px;      /* makin besar makin buram (0px = tajam) */
+  --bg-overlay: 0.65;  /* lapisan warna kertas di atas gambar: 0 = gambar penuh, 1 = hilang */
   --font: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
 }
 
@@ -203,6 +206,28 @@ tbody th { font-weight: 700; text-align: left; }
 .num { text-align: right; }
 td.cicilan-sel { font-weight: 700; }
 .kosong { color: #4A4F6E; }
+
+.paging {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+.paging[hidden] { display: none; }
+.paging span { font-size: 0.9rem; font-weight: 500; }
+.paging button {
+  padding: 0.6rem 1rem;
+  background: var(--putih);
+  color: var(--tinta);
+  border: var(--garis);
+  border-radius: 0;
+  font: 600 0.95rem/1.2 var(--font);
+  cursor: pointer;
+}
+.paging button:hover:not(:disabled) { background: var(--kuning); }
+.paging button:focus-visible { outline: 3px solid var(--kobalt); outline-offset: 3px; }
+.paging button:disabled { color: #6B7088; border-color: #9AA0B8; cursor: not-allowed; }
 
 @media (prefers-reduced-motion: reduce) {
   .seg { transition: none; }

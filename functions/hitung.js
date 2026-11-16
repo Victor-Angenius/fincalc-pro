@@ -29,14 +29,23 @@ export async function onRequestPost(context) {
 }
 
 export async function onRequestGet(context) {
-  const { results } = await context.env.KPR_DB.prepare(
-    "SELECT * FROM simulasi_kpr ORDER BY id DESC LIMIT 6"
-  ).all();
+  const url = new URL(context.request.url);
+  const perHalaman = 6;
+  const halaman = Math.max(1, parseInt(url.searchParams.get("halaman"), 10) || 1);
+  const offset = (halaman - 1) * perHalaman;
 
-  return new Response(JSON.stringify(results), {
+  const { results } = await context.env.KPR_DB.prepare(
+    "SELECT * FROM simulasi_kpr ORDER BY id DESC LIMIT ? OFFSET ?"
+  ).bind(perHalaman, offset).all();
+
+  const hitung = await context.env.KPR_DB.prepare(
+    "SELECT COUNT(*) AS total FROM simulasi_kpr"
+  ).first();
+
+  return new Response(JSON.stringify({ data: results, total: hitung.total, perHalaman }), {
     headers: {
       "content-type": "application/json;charset=UTF-8",
-      "Cache-Control": "public, max-age=10"
+      "Cache-Control": "no-store"
     }
   });
 }

@@ -143,17 +143,28 @@ sliderTenor.addEventListener('input', () => {
 });
 
 // Riwayat dari Cloudflare D1
-async function muatRiwayat() {
+let halamanRiwayat = 1;
+
+async function muatRiwayat(halaman = 1) {
   const body = $('riwayatBody');
-  const kosong = (teks) => { body.innerHTML = `<tr><td colspan="4" class="kosong">${teks}</td></tr>`; };
+  const paging = $('paging');
+  const kosong = (teks) => {
+    body.innerHTML = `<tr><td colspan="4" class="kosong">${teks}</td></tr>`;
+    paging.hidden = true;
+  };
   try {
-    const res = await fetch('/hitung');
+    const res = await fetch('/hitung?halaman=' + halaman);
     if (!res.ok) throw new Error('gagal');
-    const data = await res.json();
+    const { data, total, perHalaman } = await res.json();
+    const totalHalaman = Math.max(1, Math.ceil(total / perHalaman));
+
+    if (halaman > totalHalaman) return muatRiwayat(totalHalaman);
     if (!data.length) {
       kosong('Belum ada simulasi tersimpan. Isi data di atas, lalu klik Simpan simulasi.');
       return;
     }
+
+    halamanRiwayat = halaman;
     body.innerHTML = data.map((item) => `
       <tr>
         <th scope="row">${esc(item.nama_klien)}</th>
@@ -161,10 +172,18 @@ async function muatRiwayat() {
         <td class="num">${esc(item.tenor_tahun)} tahun</td>
         <td class="num cicilan-sel">${formatIDR(item.cicilan_bulanan)}</td>
       </tr>`).join('');
+
+    paging.hidden = totalHalaman <= 1;
+    $('infoHalaman').textContent = `Halaman ${halaman} dari ${totalHalaman}`;
+    $('btnPrev').disabled = halaman <= 1;
+    $('btnNext').disabled = halaman >= totalHalaman;
   } catch {
     kosong('Riwayat belum bisa dimuat. Coba muat ulang halaman.');
   }
 }
+
+$('btnPrev').addEventListener('click', () => muatRiwayat(halamanRiwayat - 1));
+$('btnNext').addEventListener('click', () => muatRiwayat(halamanRiwayat + 1));
 
 function setStatus(teks, kelas) {
   statusMsg.textContent = teks;

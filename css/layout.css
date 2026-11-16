@@ -1,6 +1,25 @@
 /* Struktur & spasi */
 .wrapper { max-width: 1200px; margin: 0 auto; padding: 1.5rem 2rem 4rem; }
 
+/* Area atas dengan gambar latar.
+   Taruh gambarmu di folder img/ dengan nama background.jpg */
+.hero { position: relative; overflow: clip; isolation: isolate; }
+.hero-bg {
+  position: absolute;
+  inset: calc(var(--bg-blur) * -3);   /* lebihkan supaya tepi blur tidak kelihatan */
+  z-index: -2;
+  background: url("../img/background.jpg") center / cover no-repeat;
+  filter: blur(var(--bg-blur));
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--kertas);
+  opacity: var(--bg-overlay);
+}
+
 .topbar {
   display: flex;
   justify-content: space-between;
@@ -46,7 +65,8 @@
 }
 
 /* Riwayat */
-.riwayat { margin-top: 4.5rem; }
+.riwayat { background: var(--putih); border-top: var(--garis); }
+.riwayat .wrapper { padding-top: 3rem; }
 .riwayat h2 { margin-bottom: 1.25rem; }
 .tabel-scroll { overflow-x: auto; }
 th, td { padding: 0.9rem 1rem 0.9rem 0; white-space: nowrap; }
