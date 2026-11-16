@@ -1,5 +1,5 @@
 // Batang pembagian pokok vs bunga (bidang datar, bukan donat)
-export function renderBar(pokok, bunga) {
+function renderBar(pokok, bunga) {
   const total = pokok + bunga;
   const persenPokok = total > 0 ? Math.round((pokok / total) * 100) : 0;
   const persenBunga = total > 0 ? 100 - persenPokok : 0;

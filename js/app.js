@@ -1,5 +1,3 @@
-import { renderBar } from './chart.js';
-
 const $ = (id) => document.getElementById(id);
 
 const fmtAngka = (n) => Math.round(n).toLocaleString('id-ID');

@@ -27,8 +27,12 @@
   gap: 1rem;
   padding-bottom: 1.25rem;
   border-bottom: var(--garis);
-  margin-bottom: 2.5rem;
+  margin-bottom: 3rem;
 }
+
+.judul { margin-bottom: 3.5rem; }
+.headline span { display: block; width: fit-content; }
+.intro { margin-top: 1.5rem; }
 
 .workspace {
   display: grid;
@@ -38,7 +42,7 @@
 }
 
 /* Form */
-.panel-form h2 { margin-bottom: 1.75rem; }
+.panel-form form { padding: 2rem; }
 .field { margin-bottom: 1.5rem; }
 .field > label,
 .label-row { display: flex; }
@@ -67,15 +71,31 @@
 /* Riwayat */
 .riwayat { background: var(--putih); border-top: var(--garis); }
 .riwayat .wrapper { padding-top: 3rem; }
-.riwayat h2 { margin-bottom: 1.25rem; }
+.riwayat h2 { margin-bottom: 1.75rem; }
 .tabel-scroll { overflow-x: auto; }
-th, td { padding: 0.9rem 1rem 0.9rem 0; white-space: nowrap; }
-th.num, td.num { padding-right: 0; padding-left: 1.5rem; }
-.kosong { padding: 1.5rem 0; white-space: normal; }
+th, td { padding: 0.9rem 1rem; white-space: nowrap; }
+.kosong { padding: 1.5rem 1rem; white-space: normal; }
+
+/* Footer */
+.footer .wrapper { padding-bottom: 0; }
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 2rem;
+  padding-top: 3.5rem;
+}
+.wordmark span { display: block; }
+.catatan { padding-bottom: 2rem; }
 
 @media (max-width: 860px) {
   .wrapper { padding: 1.25rem 1.25rem 3rem; }
+  .topbar { margin-bottom: 2rem; }
+  .judul { margin-bottom: 2.5rem; }
   .workspace { grid-template-columns: 1fr; gap: 2.5rem; }
+  .panel-form form { padding: 1.5rem 1.25rem; }
   .panel-hasil { position: static; order: -1; padding: 1.75rem 1.25rem; }
   .tagline { display: none; }
+  .footer-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+  .catatan { order: -1; padding-bottom: 0; }
 }
