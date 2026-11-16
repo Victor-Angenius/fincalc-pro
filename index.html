@@ -3,16 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kalkulator Properti Impian</title>
+  <title>Kalkulator Properti</title>
   <link rel="stylesheet" href="css/theme.css">
 </head>
 
 <body>
-
-  <!-- Organic background shapes - hand-drawn feel -->
-  <div class="bg-shape shape-1 float-animation"></div>
-  <div class="bg-shape shape-2 float-animation"></div>
-  <div class="bg-shape shape-3 float-animation"></div>
 
   <div class="wrapper">
     <header class="topbar">
@@ -24,14 +19,13 @@
         </div>
       </div>
       <div class="status-pill">
-        <span class="pulse-dot"></span>
-        Cloudflare Edge Active
+        <span></span>
+        Cloudflare Edge
       </div>
     </header>
 
     <main class="bento-grid">
 
-      <!-- Kartu Kiri: Parameter Interaktif -->
       <section class="glass-card">
         <div class="card-header">
           <h2>Parameter Simulasi</h2>
@@ -41,7 +35,7 @@
           <div class="label-row">
             <label>Label Rencana / Nama Klien</label>
           </div>
-          <input type="text" id="namaKlien" placeholder="Misal: Rumah Impian Jakarta Selatan">
+          <input type="text" id="namaKlien" placeholder="Nama klien atau proyek">
         </div>
 
         <div class="input-block">
@@ -54,7 +48,7 @@
         <div class="input-block">
           <div class="label-row">
             <label>Uang Muka (DP)</label>
-            <span class="value-badge" id="badgeDp">Rp 130.000.000</span>
+            <span class="value-badge" id="badgeDp">Rp 130000000</span>
           </div>
           <input type="number" id="uangMuka" value="130000000" min="0">
           <input type="range" id="sliderDp" min="0" max="80" value="20">
@@ -82,7 +76,6 @@
         <p id="statusMsg" style="font-size: 0.85rem; margin-top: 12px; text-align: center;"></p>
       </section>
 
-      <!-- Kartu Kanan: Visualisasi Data & Grafik -->
       <section class="glass-card">
         <div class="card-header">
           <h2>Analisis Cicilan & Bunga</h2>
@@ -99,7 +92,7 @@
           <div class="legend-grid">
             <div class="legend-item">
               <div class="legend-title">
-                <span class="dot" style="background: #a855f7;"></span>
+                <span class="dot"></span>
                 Pokok Pinjaman
               </div>
               <div class="legend-val" id="displayPokok">Rp 0</div>
@@ -107,7 +100,7 @@
 
             <div class="legend-item">
               <div class="legend-title">
-                <span class="dot" style="background: #f472b6;"></span>
+                <span class="dot"></span>
                 Total Bunga
               </div>
               <div class="legend-val" id="displayBunga">Rp 0</div>
@@ -117,14 +110,13 @@
       </section>
     </main>
 
-    <!-- Kartu Bawah: Riwayat Tersimpan -->
     <section class="glass-card history-card">
       <div class="card-header">
         <h2>Portofolio Simulasi Tersimpan</h2>
       </div>
       <div class="history-grid" id="historyGrid">
         <p style="color: var(--text-secondary); font-size: 0.85rem; text-align: center; padding: 32px;">
-          Siapkan impian rumah Anda
+          Riwayat akan muncul setelah disimpan
         </p>
       </div>
     </section>
