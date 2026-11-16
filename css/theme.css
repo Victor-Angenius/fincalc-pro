@@ -1,75 +1,472 @@
-@import url('https://googleapis.com');
+/* DKV-Inspired CSS Variables & Visual Language */
 
+/* Color Palette - handcrafted, not AI-generated */
 :root {
-  --bg-canvas: #050811;
-  --bg-glass: rgba(17, 25, 40, 0.72);
-  --bg-glass-hover: rgba(24, 35, 56, 0.85);
-  --bg-input: rgba(8, 12, 24, 0.8);
-  --border-glass: rgba(255, 255, 255, 0.08);
-  --border-glow: rgba(243, 128, 32, 0.45);
-  
-  --brand-orange: #f38020;
-  --brand-amber: #fbbf24;
-  --brand-cyan: #38bdf8;
-  --brand-emerald: #10b981;
-  --brand-rose: #f43f5e;
-
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --bg-page: #fdf6ff;
+  --bg-card: #ffffff;
+  --bg-warm: #fff8f0;
+  --text-primary: #2d1b4e;
+  --text-secondary: #6a4c9c;
+  --brand-purple: #a855f7;
+  --brand-pink: #f472b6;
+  --brand-teal: #2dd4bf;
+  --accent-gold: #f59e0b;
+  --border-glass: rgba(168, 85, 247, 0.2);
+  --bg-input: #faf8ff;
+  --input-focus: rgba(168, 85, 247, 0.15);
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-}
-
+/* Organic abstract shapes - hand-drawn feel */
 body {
-  background-color: var(--bg-canvas);
-  color: var(--text-primary);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg-page);
+  margin: 0;
   min-height: 100vh;
-  overflow-x: hidden;
   position: relative;
 }
 
-/* Efek Ambient Light ala Desain DKV Modern */
-.ambient-glow {
-  position: fixed;
-  width: 520px;
-  height: 520px;
+/* Abstract organic shapes */
+.bg-shape {
+  position: absolute;
   border-radius: 50%;
-  filter: blur(130px);
-  z-index: -1;
-  opacity: 0.25;
+  filter: blur(80px);
+  opacity: 0.6;
   pointer-events: none;
 }
 
-.glow-1 {
+.shape-1 {
+  width: 420px;
+  height: 420px;
+  background: var(--brand-purple);
   top: -120px;
-  left: -100px;
-  background: var(--brand-orange);
+  left: -120px;
 }
 
-.glow-2 {
-  bottom: -150px;
-  right: -100px;
-  background: var(--brand-cyan);
+.shape-2 {
+  width: 350px;
+  height: 350px;
+  background: var(--brand-pink);
+  bottom: -60px;
+  right: -60px;
 }
 
-/* Kartu Glassmorphism */
+.shape-3 {
+  width: 220px;
+  height: 220px;
+  background: var(--brand-teal);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Wrapper with soft, hand-crafted feel */
+.wrapper {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 48px 36px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Top header with artistic branding */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  color: #fff;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 24px rgba(251, 191, 36, 0.4);
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+  transition: transform 0.2s ease;
+}
+
+.brand-icon:hover {
+  transform: scale(1.05);
+}
+
+.brand-text h1 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.brand-text span {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+/* Status pill with subtle pulse */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: rgba(251, 191, 36, 0.15);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  color: var(--brand-purple);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Main grid with asymmetric, artistic spacing */
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr;
+  gap: 32px 28px;
+}
+
+@media (max-width: 900px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* Glass card with subtle gradient overlay */
 .glass-card {
-  background: var(--bg-glass);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-warm) 100%);
+  border-radius: 24px;
+  border: 1px solid var(--border-glass);
+  padding: 36px 32px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.35), transparent);
+}
+
+/* Card header styling */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.card-header h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Input blocks with breathing room */
+.input-block {
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.input-block:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Labels with DKV typography */
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.label-row label {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Value badges as accent tags */
+.value-badge {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--brand-purple);
+  background: rgba(168, 85, 247, 0.1);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+/* Input fields with subtle, craft-like feel */
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 14px 18px;
+  background: var(--bg-input);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  border-radius: 20px;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+  border-color: var(--brand-purple);
+  box-shadow: 0 0 0 4px var(--input-focus);
+}
+
+/* Range sliders with artistic thumbs */
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 10px;
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.3), rgba(244, 114, 182, 0.3));
+  border-radius: 25px;
+  outline: none;
+  margin-top: 12px;
+}
+
+/* Custom slider thumb - hand-painted feel */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand-purple), var(--brand-pink));
+  cursor: pointer;
+  border: 2px solid #fff;
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.5), 0 3px 10px rgba(244, 114, 182, 0.4);
+  transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.15s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.3);
+  box-shadow: 0 0 26px rgba(168, 85, 247, 0.7), 0 5px 18px rgba(244, 114, 182, 0.6);
+}
+
+/* Main CTA button - artistic gradient */
+.btn-submit {
+  width: 100%;
+  padding: 18px 32px;
+  border: none;
+  border-radius: 24px;
+  background: linear-gradient(135deg, var(--brand-purple) 0%, var(--brand-pink) 100%);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  margin-top: 24px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 28px rgba(168, 85, 247, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-submit::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-submit:hover::before {
+  left: 100%;
+}
+
+.btn-submit:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 14px 38px rgba(168, 85, 247, 0.45);
+}
+
+.btn-submit:active {
+  transform: translateY(2px) scale(0.98);
+}
+
+/* Hero metric section with gradient accent */
+.hero-metric {
+  text-align: center;
+  padding: 28px 32px;
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-warm) 100%);
+  border-radius: 22px;
+  border: 1px solid var(--border-glass);
+  margin-bottom: 36px;
+}
+
+.hero-metric span {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.hero-metric h3 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-top: 10px;
+  background: linear-gradient(90deg, var(--brand-purple), var(--brand-pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
+}
+
+/* Chart container */
+.chart-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 36px;
+}
+
+/* Legend grid with artistic spacing */
+.legend-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+  margin-top: 24px;
+}
+
+/* Legend items */
+.legend-item {
+  background: var(--bg-input);
+  padding: 16px 20px;
+  border-radius: 20px;
+  border: 1px solid var(--border-glass);
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.legend-item:hover {
+  border-color: var(--brand-purple);
+  transform: translateY(-2px);
+}
+
+/* Legend title with color dot */
+.legend-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+/* Color dots */
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+/* Legend values */
+.legend-val {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 4px;
+}
+
+/* History cards section */
+.history-card {
+  margin-top: 36px;
+}
+
+/* History grid - responsive auto-fit */
+.history-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+/* History tiles with hand-crafted feel */
+.history-tile {
+  background: var(--bg-card);
   border: 1px solid var(--border-glass);
   border-radius: 20px;
-  padding: 28px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  padding: 28px 24px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.glass-card:hover {
-  border-color: rgba(255, 255, 255, 0.16);
+.history-tile:hover {
+  border-color: var(--brand-purple);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(168, 85, 247, 0.12);
 }
+
+.history-tile h4 {
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.history-tile p {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+
+.history-tile .tag-cicilan {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--brand-purple);
+  background: rgba(168, 85, 247, 0.12);
+  padding: 6px 14px;
+  border-radius: 22px;
+}
+
+/* Subtle animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.float-animation {
+  animation: float 7s ease-in-out infinite;
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+.pulse-subtle {
+  animation: pulse-subtle 5s ease-in-out infinite;
+}

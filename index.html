@@ -3,31 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FinCalc Pro | Interactive Property & Wealth Simulator</title>
+  <title>Kalkulator Properti Impian</title>
   <link rel="stylesheet" href="css/theme.css">
-  <link rel="stylesheet" href="css/layout.css">
 </head>
+
 <body>
 
-  <div class="ambient-glow glow-1"></div>
-  <div class="ambient-glow glow-2"></div>
+  <!-- Organic background shapes - hand-drawn feel -->
+  <div class="bg-shape shape-1 float-animation"></div>
+  <div class="bg-shape shape-2 float-animation"></div>
+  <div class="bg-shape shape-3 float-animation"></div>
 
   <div class="wrapper">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-icon">F</div>
+        <div class="brand-icon">K</div>
         <div class="brand-text">
-          <h1>FinCalc Pro</h1>
-          <span>Edge Financial & Mortgage Simulator</span>
+          <h1>Kalkulator Properti</h1>
+          <span>Visualisasi Impian Rumah Anda</span>
         </div>
       </div>
       <div class="status-pill">
         <span class="pulse-dot"></span>
-        Cloudflare Edge & D1 Active
+        Cloudflare Edge Active
       </div>
     </header>
 
     <main class="bento-grid">
+
       <!-- Kartu Kiri: Parameter Interaktif -->
       <section class="glass-card">
         <div class="card-header">
@@ -75,11 +78,11 @@
           <input type="range" id="sliderTenor" min="1" max="30" value="15">
         </div>
 
-        <button class="btn-submit" id="btnSimpan">Simpan Simulasi ke Cloud D1</button>
+        <button class="btn-submit" id="btnSimpan">Simpan Simulasi</button>
         <p id="statusMsg" style="font-size: 0.85rem; margin-top: 12px; text-align: center;"></p>
       </section>
 
-      <!-- Kartu Kanan: Visualisasi Data & Donut Chart -->
+      <!-- Kartu Kanan: Visualisasi Data & Grafik -->
       <section class="glass-card">
         <div class="card-header">
           <h2>Analisis Cicilan & Bunga</h2>
@@ -96,7 +99,7 @@
           <div class="legend-grid">
             <div class="legend-item">
               <div class="legend-title">
-                <span class="dot" style="background: #38bdf8;"></span>
+                <span class="dot" style="background: #a855f7;"></span>
                 Pokok Pinjaman
               </div>
               <div class="legend-val" id="displayPokok">Rp 0</div>
@@ -104,7 +107,7 @@
 
             <div class="legend-item">
               <div class="legend-title">
-                <span class="dot" style="background: #f38020;"></span>
+                <span class="dot" style="background: #f472b6;"></span>
                 Total Bunga
               </div>
               <div class="legend-val" id="displayBunga">Rp 0</div>
@@ -114,13 +117,15 @@
       </section>
     </main>
 
-    <!-- Kartu Bawah: Riwayat Tersimpan di D1 SQL -->
+    <!-- Kartu Bawah: Riwayat Tersimpan -->
     <section class="glass-card history-card">
       <div class="card-header">
-        <h2>Portofolio Simulasi Tersimpan (Cloudflare D1 SQL)</h2>
+        <h2>Portofolio Simulasi Tersimpan</h2>
       </div>
       <div class="history-grid" id="historyGrid">
-        <p style="color: var(--text-muted); font-size: 0.85rem;">Memuat data dari server...</p>
+        <p style="color: var(--text-secondary); font-size: 0.85rem; text-align: center; padding: 32px;">
+          Siapkan impian rumah Anda
+        </p>
       </div>
     </section>
   </div>
